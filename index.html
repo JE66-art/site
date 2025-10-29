@@ -1,0 +1,338 @@
+<!DOCTYPE html> <html lang="pt-br"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Escola Artistica Ariano Suassuna</title> <style>
+        
+        /* O '*' é um seletor universal. Ele seleciona TUDO. */
+        /* 'box-sizing: border-box;' é um truque para o layout ficar mais fácil. */
+        /* Ele faz com que a largura (width) e altura (height) incluam a borda e o preenchimento (padding). */
+        * {
+            box-sizing: border-box;
+            margin: 0; /* 'margin' é o espaçamento *fora* do elemento. */
+            padding: 0; /* 'padding' é o espaçamento *dentro* do elemento. */
+        }
+
+        /* Aqui estilizamos o <body>, que é o corpo todo do site. */
+        body {
+            font-family: Arial, sans-serif; /* Define a família da fonte (tipo de letra) para o site. */
+            color: #333; /* Define a cor padrão do texto (um cinza escuro). */
+            
+            /* --- Seu Pedido de Background --- */
+            /* Você pediu uma imagem bem específica! Como não podemos *linkar* um arquivo de imagem, */
+            /* nós podemos *desenhar* uma imagem usando código SVG e colocá-la como 'background-image'. */
+            /* É um truque avançado, mas cumpre a regra do "arquivo único"! */
+            /* Este SVG simula a "parede branca", com "desenhos" (rabiscos azul, roxo, vermelho) */
+            /* e a "tinta verde neon" pingando. */
+            background-color: #f4f4f4; /* Uma cor de fundo caso o SVG falhe. */
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%' height='100%' viewBox='0 0 100 100'%3E%3C!-- A parede branca de fundo --%3E%3Crect width='100%' height='100%' fill='white'/%3E%3C!-- Rabiscos 'criativos' simulados --%3E%3Cpath d='M 10 10 Q 20 30 30 10 T 50 10' stroke='%23FF0000' fill='none' stroke-width='0.5'/%3E%3Cpath d='M 60 20 C 70 40 90 40 100 20' stroke='%230000FF' fill='none' stroke-width='0.5'/%3E%3Ccircle cx='80' cy='70' r='5' fill='%23800080'/%3E%3Cpath d='M 20 50 L 30 80 L 10 60 Z' fill='%23FF0000' opacity='0.6'/%3E%3Crect x='40' y='60' width='10' height='10' stroke='%23800080' fill='none'/%3E%3C!-- A tinta VERDE NEON pingando (simulada) --%3E%3Cpath d='M 5 0 C 3 15 8 20 5 35 Q 4 37 3 35 C 0 20 4 15 2 0 Z' fill='%2339FF14'/%3E%3Cpath d='M 15 5 C 13 20 18 25 15 40 Q 14 42 13 40 C 10 25 14 20 12 5 Z' fill='%2339FF14' opacity='0.7'/%3E%3C/svg%3E");
+            background-size: cover; /* Faz a imagem cobrir todo o fundo. */
+            background-attachment: fixed; /* O fundo fica parado quando rolamos a página. */
+        }
+
+        /* O <header> é o nosso cabeçalho lá no topo. */
+        header {
+            background-color: rgba(44, 62, 80, 0.9); /* Cor de fundo (Azul escuro, com 90% de opacidade). */
+            color: white; /* Cor do texto. */
+            padding: 20px; /* Espaçamento interno. */
+            text-align: center; /* Alinha o texto no centro. */
+            border-bottom: 5px solid #FF0000; /* Uma borda vermelha (um dos seus pedidos). */
+        }
+
+        /* <h1> é o título principal. */
+        h1 {
+            font-size: 2.5em; /* Tamanho da fonte (em = relativo ao tamanho padrão). */
+            margin-bottom: 10px; /* Espaço *abaixo* do h1. */
+        }
+
+        /* <main> é o container principal do nosso conteúdo. */
+        main {
+            max-width: 800px; /* Largura máxima do conteúdo. */
+            margin: 20px auto; /* 'auto' nas laterais (esquerda/direita) centraliza o bloco. */
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.95); /* Fundo branco, quase opaco, para ler melhor. */
+            border-radius: 8px; /* Deixa as bordas arredondadas. */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* Uma sombra leve para dar profundidade. */
+        }
+
+        /* Estilizando nossos botões de navegação. */
+        /* O '.' antes de 'nav-buttons' significa que é uma "classe". */
+        .nav-buttons {
+            display: flex; /* 'flex' é um modo de layout moderno e poderoso. */
+            flex-wrap: wrap; /* Permite que os botões quebrem a linha se não couberem. */
+            justify-content: center; /* Centraliza os botões no container. */
+            gap: 15px; /* Cria um espaço *entre* os botões. */
+        }
+
+        /* Estilo geral para todos os botões (tags <button>) */
+        button {
+            font-size: 1em; /* Tamanho da fonte. */
+            padding: 12px 20px; /* Espaçamento interno (vertical e horizontal). */
+            color: white; /* Cor do texto. */
+            border: none; /* Remove a borda padrão. */
+            border-radius: 5px; /* Bordas arredondadas. */
+            cursor: pointer; /* O mouse vira uma "mãozinha" ao passar por cima. */
+            transition: all 0.3s ease; /* Animação suave de 0.3 segundos para todas as mudanças. */
+        }
+
+        /* Quando passamos o mouse por cima do botão (:hover) */
+        button:hover {
+            opacity: 0.8; /* Deixa o botão um pouco transparente. */
+            transform: scale(1.05); /* Aumenta um pouquinho o tamanho do botão. */
+        }
+
+        /* IDs: O '#' significa que estamos estilizando um 'id' (identificador único). */
+        
+        /* Usamos as cores que você pediu! */
+        #btn-login-nav { background-color: #007BFF; } /* Azul */
+        #btn-cursos-nav { background-color: #800080; } /* Roxo */
+        #btn-app-nav { background-color: #FF0000; } /* Vermelho */
+        #btn-saiba-mais-nav { background-color: #555; } /* Cinza */
+
+        /* Estilo para os formulários de "login" e "cursos" */
+        .form-group {
+            margin-bottom: 15px; /* Espaço abaixo de cada grupo de formulário. */
+        }
+        .form-group label {
+            display: block; /* Faz o <label> (rótulo) ocupar uma linha inteira. */
+            margin-bottom: 5px; /* Espaço abaixo do rótulo. */
+            font-weight: bold; /* Deixa o texto do rótulo em negrito. */
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%; /* Faz o campo de <input> ou <select> ocupar 100% da largura. */
+            padding: 10px; /* Espaçamento interno. */
+            border: 1px solid #ccc; /* Borda cinza clara. */
+            border-radius: 4px; /* Bordinhas arredondadas. */
+        }
+
+        /* Estilo para os botões de "Voltar" */
+        .btn-voltar {
+            background-color: #777; /* Cinza */
+            margin-top: 20px; /* Espaço *acima* do botão de voltar. */
+        }
+
+        /* Estilo para os botões de "Enviar" (simulados) */
+        .btn-submit {
+            background-color: #28a745; /* Verde (para ação positiva) */
+            width: 100%; /* Ocupa a largura toda. */
+        }
+
+        /* --- A MÁGICA DO JAVASCRIPT --- */
+        /* Esta é a classe mais importante para a nossa simulação. */
+        /* Qualquer elemento com a classe ".hidden" (escondido) não será mostrado. */
+        .hidden {
+            display: none; /* 'display: none' remove o elemento da página. */
+        }
+
+    </style>
+    </head>
+
+<body> <header>
+        <h1>Escola Artistica Ariano Suassuna</h1>
+        <p>Um site de demonstração por: Arte Attoj</p>
+    </header>
+
+    <main>
+
+        <section id="inicio">
+            <h2>Bem-vindo(a) à nossa plataforma!</h2>
+            <p>O que você gostaria de fazer hoje?</p>
+            <br> <nav class="nav-buttons">
+                <button id="btn-login-nav">Logar com Matrícula</button>
+                <button id="btn-cursos-nav">Comprar Curso</button>
+                <button id="btn-app-nav">Baixar o Aplicativo</button>
+                <button id="btn-saiba-mais-nav">Saiba Mais</button>
+            </nav>
+        </section>
+
+        <section id="login" class="hidden"> <h2>Login do Aluno</h2>
+            <p>Insira seus dados institucionais.</p>
+            
+            <form class="form-simulado" onsubmit="return false;">
+                <div class="form-group">
+                    <label for="matricula">Nº da Matrícula:</label> <input type="text" id="matricula" placeholder="Ex: 2025001"> </div>
+                <div class="form-group">
+                    <label for="senha">Senha Institucional:</label>
+                    <input type="password" id="senha" placeholder="********"> </div>
+                <button id="btn-login-submit" class="btn-submit">Entrar (Simulação)</button>
+            </form>
+            
+            <button class="btn-voltar" data-target="inicio">Voltar</button> </section>
+
+        <section id="cursos" class="hidden">
+            <h2>Nossos Cursos</h2>
+            <p>Escolha de 1 a 3 cursos e faça sua matrícula.</p>
+
+            <form class="form-simulado" onsubmit="return false;">
+                <div class="form-group">
+                    <input type="checkbox" id="curso-teatro"> <label for="curso-teatro">Teatro</label>
+                </div>
+                <div class="form-group">
+                    <input type="checkbox" id="curso-musica"> <label for="curso-musica">Música</label>
+                </div>
+                <div class="form-group">
+                    <input type="checkbox" id="curso-audiovisual"> <label for="curso-audiovisual">Audiovisual</label>
+                </div>
+                <div class="form-group">
+                    <input type="checkbox" id="curso-artes"> <label for="curso-artes">Artes Visuais (Desenho, Animação, 3D)</label>
+                </div>
+
+                <h3>Dados para Matrícula (Simulação)</h3>
+                <div class="form-group">
+                    <label for="email">Seu melhor E-mail:</label>
+                    <input type="email" id="email" placeholder="voce@email.com">
+                </div>
+                 <div class="form-group">
+                    <label for="cpf">CPF:</label>
+                    <input type="text" id="cpf" placeholder="123.456.789-00">
+                </div>
+
+                <button id="btn-matricular-submit" class="btn-submit">Finalizar Compra (Simulação)</button>
+            </form>
+
+            <button class="btn-voltar" data-target="inicio">Voltar</button>
+        </section>
+
+        <section id="saiba-mais" class="hidden">
+            <h2>Sobre a Escola e Ajuda</h2>
+            <p>A Escola Artistica Ariano Suassuna é um projeto fictício criado para fins educacionais.</p>
+            <h3>Centro de Ajuda</h3>
+            <p>Perdido? Não se preocupe!</p>
+            <ul>
+                <li>Use o botão "Logar" para acessar suas aulas (simuladas).</li>
+                <li>Use "Comprar Curso" para ver as opções de matrícula (simuladas).</li>
+                <li>Clique em "Voltar" em qualquer seção para retornar ao menu principal.</li>
+            </ul>
+            
+            <button class="btn-voltar" data-target="inicio">Voltar</button>
+        </section>
+
+        <section id="aulas-ead" class="hidden">
+            <h2>Portal EAD - (Simulado)</h2>
+            <p>Login efetuado com sucesso! Bem-vindo(a), aluno(a)!</p>
+            <p>Aqui estariam listadas suas aulas de Teatro, Música ou Artes Visuais.</p>
+            <br>
+            <p><strong>(Esta é uma página de simulação. Em um site real, este conteúdo seria carregado de um banco de dados!)</strong></p>
+            
+            <button class="btn-voltar" data-target="inicio">Sair (Voltar ao Início)</button>
+        </section>
+        
+    </main>
+
+    <footer>
+        </footer>
+
+
+    <script>
+        
+        // 'window.addEventListener' é o "grande ouvido" do navegador.
+        // 'DOMContentLoaded' é o evento que dispara quando o HTML da página
+        // terminou de ser carregado e lido pelo navegador.
+        // Isso garante que nosso código JS não tente encontrar botões que ainda não existem.
+        window.addEventListener('DOMContentLoaded', () => {
+
+            // --- 1. ENCONTRANDO OS ELEMENTOS HTML ---
+            // Usamos 'document.getElementById()' para "capturar" os elementos do HTML
+            // e guardá-los em variáveis (caixinhas com nomes) para usar depois.
+
+            // Capturando todas as seções (as "páginas" do nosso site)
+            const secaoInicio = document.getElementById('inicio');
+            const secaoLogin = document.getElementById('login');
+            const secaoCursos = document.getElementById('cursos');
+            const secaoSaibaMais = document.getElementById('saiba-mais');
+            const secaoAulasEAD = document.getElementById('aulas-ead');
+            
+            // Um Array (uma lista) com TODAS as seções. Isso vai facilitar escondê-las.
+            const todasAsSecoes = [secaoInicio, secaoLogin, secaoCursos, secaoSaibaMais, secaoAulasEAD];
+
+            // Capturando os botões da navegação principal
+            const btnLoginNav = document.getElementById('btn-login-nav');
+            const btnCursosNav = document.getElementById('btn-cursos-nav');
+            const btnAppNav = document.getElementById('btn-app-nav');
+            const btnSaibaMaisNav = document.getElementById('btn-saiba-mais-nav');
+
+            // Capturando os botões de "submit" (envio) das simulações
+            const btnLoginSubmit = document.getElementById('btn-login-submit');
+            const btnMatricularSubmit = document.getElementById('btn-matricular-submit');
+
+            // Capturando TODOS os botões de "Voltar"
+            // 'querySelectorAll' pega TODOS os elementos com a classe '.btn-voltar'
+            const btnsVoltar = document.querySelectorAll('.btn-voltar');
+
+            
+            // --- 2. CRIANDO FUNÇÕES (Receitas de Ações) ---
+
+            // Esta é uma "função". É um bloco de código que podemos chamar várias vezes.
+            // Esta função vai mostrar a seção que queremos e esconder TODAS as outras.
+            // 'secaoParaMostrar' é um "parâmetro" (a informação que a função recebe).
+            function mostrarSecao(secaoParaMostrar) {
+                
+                // Primeiro, escondemos TODAS as seções.
+                // 'forEach' é um loop que passa por cada item da nossa lista 'todasAsSecoes'.
+                todasAsSecoes.forEach(secao => {
+                    // 'classList.add()' adiciona uma classe.
+                    // Adicionamos a classe 'hidden' que criamos no CSS (aquela com 'display: none;').
+                    secao.classList.add('hidden');
+                });
+
+                // Depois, mostramos APENAS a seção que queremos.
+                // 'classList.remove()' remove a classe.
+                // Removemos a classe 'hidden' da seção que foi passada para a função.
+                secaoParaMostrar.classList.remove('hidden');
+            }
+
+
+            // --- 3. ADICIONANDO "OUVIDOS" AOS BOTÕES (Event Listeners) ---
+            // 'addEventListener' diz ao botão: "Ei, fique 'ouvindo' por um 'click'".
+            // Quando o clique acontecer, execute a função que eu passar.
+
+            // Ouvindo os cliques nos botões da navegação principal
+            btnLoginNav.addEventListener('click', () => {
+                mostrarSecao(secaoLogin); // Quando clicar, mostre a seção de Login.
+            });
+
+            btnCursosNav.addEventListener('click', () => {
+                mostrarSecao(secaoCursos); // Quando clicar, mostre a seção de Cursos.
+            });
+
+            btnSaibaMaisNav.addEventListener('click', () => {
+                mostrarSecao(secaoSaibaMais); // Quando clicar, mostre a seção "Saiba Mais".
+            });
+
+            btnAppNav.addEventListener('click', () => {
+                // 'alert()' é uma caixinha de aviso simples do navegador.
+                alert('O aplicativo "Escola Ariano Suassuna" está em construção! Volte em breve. (Simulação)');
+            });
+
+
+            // Ouvindo os cliques nos botões de "submit" da simulação
+            btnLoginSubmit.addEventListener('click', () => {
+                alert('Login (simulado) realizado com sucesso! Bem-vindo(a)!');
+                mostrarSecao(secaoAulasEAD); // Leva o usuário para a área de aulas.
+            });
+
+            btnMatricularSubmit.addEventListener('click', () => {
+                alert('Matrícula (simulada) efetuada! Enviamos os PDFs e dados de acesso para o seu e-mail. (Simulação)');
+                mostrarSecao(secaoAulasEAD); // Leva o usuário para a área de aulas.
+            });
+
+
+            // Ouvindo os cliques em TODOS os botões de "Voltar"
+            // Como 'btnsVoltar' é uma lista, usamos 'forEach' para adicionar um "ouvido" em cada um.
+            btnsVoltar.forEach(botao => {
+                botao.addEventListener('click', () => {
+                    // Nós poderíamos simplesmente fazer 'mostrarSecao(secaoInicio)',
+                    // mas usar o 'data-target' (que colocamos no HTML) é mais flexível.
+                    // No nosso caso, ele sempre vai ser 'inicio'.
+                    const alvo = botao.dataset.target; // Pega o valor do 'data-target'
+                    
+                    if (alvo === 'inicio') {
+                        mostrarSecao(secaoInicio); // Mostra a seção de início.
+                    }
+                });
+            });
+
+            // Fim do 'DOMContentLoaded'
+        });
+
+    </script>
+    </body>
+
+</html>
